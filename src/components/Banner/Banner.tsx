@@ -36,8 +36,9 @@ function Banner() {
     fetchData();
   }, []);
 
-  function truncate(str: string | undefined, n: number) {
-    return str?.length > n ? str.substr(0, n - 1) + '...' : str;
+  function truncate(str: string | undefined, n: number): string {
+    if (!str) return '';
+    return str.length > n ? str.substring(0, n - 1) + '...' : str;
   }
 
   return (
